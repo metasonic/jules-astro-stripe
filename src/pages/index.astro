@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Astro SuperStore Template",
+  "url": "https://superstore.example.com",
+  "description": "High-performance, zero-JS default e-commerce template built with Astro, Tailwind, and Stripe."
+};
+---
+
+<BaseLayout
+  title="Astro SuperStore | High-Performance E-commerce Template"
+  description="Discover the ultimate Astro, Tailwind, and Stripe template for lightning-fast e-commerce and marketing sites."
+  structuredData={structuredData}
+>
+  <section class="py-12 text-center">
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+      Lightning Fast <span class="text-indigo-600">E-commerce</span>
+    </h1>
+    <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+      Optimized for Core Web Vitals, traditional SEO, and LLM discoverability. Build the future of commerce with Astro and Stripe.
+    </p>
+  </section>
+
+  <section class="py-12">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Featured Products</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <ProductCard
+        id="prod_1"
+        name="Astro Starter Template"
+        description="The perfect foundation for your next high-speed marketing site. Includes Tailwind CSS and SEO best practices."
+        price={4900}
+        imageUrl="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      />
+      <ProductCard
+        id="prod_2"
+        name="Premium E-commerce Kit"
+        description="Fully integrated Stripe checkout, product components, and cart management ready to go."
+        price={14900}
+        imageUrl="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      />
+      <ProductCard
+        id="prod_3"
+        name="Consulting Session"
+        description="1-on-1 expert review of your Astro architecture and SEO strategy."
+        price={29900}
+        imageUrl="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      />
+    </div>
+  </section>
+</BaseLayout>

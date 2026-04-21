@@ -1,0 +1,82 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  currency?: string;
+  imageUrl: string;
+}
+
+const { id, name, description, price, currency = 'USD', imageUrl } = Astro.props;
+
+const formattedPrice = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: currency,
+}).format(price / 100); // Assuming price is in cents for Stripe compatibility
+---
+
+<article class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300">
+  <div class="aspect-w-1 aspect-h-1 w-full overflow-hidden bg-gray-200">
+    <img
+      src={imageUrl}
+      alt={`Image of ${name}`}
+      loading="lazy"
+      class="h-64 w-full object-cover object-center"
+    />
+  </div>
+  <div class="p-6">
+    <h3 class="text-lg font-semibold text-gray-900 mb-2">{name}</h3>
+    <p class="text-sm text-gray-600 line-clamp-2 mb-4">{description}</p>
+    <div class="flex items-center justify-between">
+      <span class="text-xl font-bold text-gray-900">{formattedPrice}</span>
+      <button
+        data-product-id={id}
+        class="checkout-button px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+      >
+        Buy Now
+      </button>
+    </div>
+  </div>
+</article>
+
+<script>
+  // Simple client-side script to handle checkout click
+  const buttons = document.querySelectorAll('.checkout-button');
+
+  buttons.forEach(button => {
+    button.addEventListener('click', async (e) => {
+      const target = e.currentTarget as HTMLButtonElement;
+      const productId = target.dataset.productId;
+
+      try {
+        target.disabled = true;
+        target.textContent = 'Processing...';
+
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ productId }),
+        });
+
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+
+        const { url } = await response.json();
+
+        // Redirect to Stripe Checkout
+        if (url) {
+          window.location.href = url;
+        }
+      } catch (error) {
+        console.error('Error starting checkout:', error);
+        alert('There was an error starting checkout. Please try again.');
+        target.disabled = false;
+        target.textContent = 'Buy Now';
+      }
+    });
+  });
+</script>
