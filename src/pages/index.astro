@@ -1,0 +1,24 @@
+---
+import Welcome from '../components/Welcome.astro';
+import Layout from '../layouts/Layout.astro';
+import SEO from '../components/SEO.astro';
+import JSONLD from '../components/JSONLD.astro';
+
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	"name": "Astro Stripe E-commerce Template",
+	"url": Astro.site
+};
+---
+
+<Layout>
+	<Fragment slot="head">
+		<SEO
+			title="Astro E-commerce Template"
+			description="Fast loading, SEO optimized e-commerce template using Astro, Stripe, and Tailwind CSS v4."
+		/>
+		<JSONLD schema={schema} />
+	</Fragment>
+	<Welcome />
+</Layout>
