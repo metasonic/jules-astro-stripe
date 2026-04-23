@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const products = [
+  {
+    id: 'prod_1',
+    name: 'Premium Astro Template',
+    price: 4900, // in cents
+    description: 'The ultimate starting point for your next fast site.',
+    image: 'https://via.placeholder.com/400x300?text=Astro+Template'
+  },
+  {
+    id: 'prod_2',
+    name: 'SEO Optimization Guide',
+    price: 2900,
+    description: 'Learn how to rank higher in modern LLM-driven search engines.',
+    image: 'https://via.placeholder.com/400x300?text=SEO+Guide'
+  }
+];
+
+// Example Product List Structured Data
+const itemListElement = products.map((product, index) => ({
+  "@type": "ListItem",
+  "position": index + 1,
+  "item": {
+    "@type": "Product",
+    "url": `https://fastecom.example.com/products/${product.id}`,
+    "name": product.name,
+    "description": product.description,
+    "image": product.image,
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": (product.price / 100).toFixed(2),
+      "availability": "https://schema.org/InStock"
+    }
+  }
+}));
+
+const productsStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": itemListElement
+};
+---
+
+<Layout
+	title="Products | FastEcom"
+	description="Browse our high-performance digital products."
+	structuredData={productsStructuredData}
+>
+	<h1 class="text-3xl font-bold mb-8">Our Products</h1>
+
+	<div class="grid md:grid-cols-2 gap-8">
+		{products.map(product => (
+			<div class="border rounded-xl overflow-hidden flex flex-col">
+				<img src={product.image} alt={product.name} class="w-full h-48 object-cover" />
+				<div class="p-6 flex-1 flex flex-col">
+					<h2 class="text-xl font-bold mb-2">{product.name}</h2>
+					<p class="text-gray-600 mb-4 flex-1">{product.description}</p>
+					<div class="flex justify-between items-center mt-auto">
+						<span class="text-2xl font-extrabold text-gray-900">${(product.price / 100).toFixed(2)}</span>
+
+						{/* Example Stripe Checkout Form */}
+						<form action="/api/checkout" method="POST">
+							<input type="hidden" name="productId" value={product.id} />
+							<button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded font-medium hover:bg-blue-700 transition">
+								Buy Now
+							</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		))}
+	</div>
+</Layout>

@@ -1,0 +1,21 @@
+
+> opposite-osiris@0.0.1 dev
+> astro dev
+
+23:12:18 [@astrojs/node] Enabling sessions with filesystem storage
+[vite] connected.
+23:12:20 [types] Generated 1ms
+23:12:20 [WARN] [content] Content config not loaded
+23:12:20 [vite] Re-optimizing dependencies because vite config has changed
+ astro  v6.1.9 ready in 1798 ms
+┃ Local    http://localhost:4321/
+┃ Network  use --host to expose
+23:12:20 watching for file changes...
+23:13:58 [200] / 87ms
+23:13:58 [vite] ✨ new dependencies optimized: astro/runtime/client/dev-toolbar/entrypoint.js
+23:13:58 [vite] ✨ optimized dependencies changed. reloading
+23:13:59 [200] /products 15ms
+Mock checkout initiated for product: prod_1
+Stripe client ready (apiVersion: 2026-03-25.dahlia)
+23:14:01 [303] POST /api/checkout 8ms
+23:14:01 [200] /success 11ms

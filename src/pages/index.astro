@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Example structured data for an organization (LLM/GEO optimization)
+const orgStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "FastEcom",
+  "url": "https://fastecom.example.com",
+  "logo": "https://fastecom.example.com/logo.png"
+};
+---
+
+<Layout
+	title="FastEcom | High-Performance E-commerce"
+	description="A blazing fast e-commerce template built with Astro, Tailwind, and Stripe."
+	structuredData={orgStructuredData}
+>
+	<section class="text-center py-20">
+		<h1 class="text-5xl font-extrabold tracking-tight mb-4 text-gray-900">
+			Ship Faster. Rank Higher.
+		</h1>
+		<p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+			The ultimate Astro template for e-commerce. Zero-JS by default, fully typed, and AI SEO ready.
+		</p>
+		<div class="flex gap-4 justify-center">
+			<a href="/products" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+				View Products
+			</a>
+			<a href="https://github.com/jules-astro-stripe" class="bg-gray-100 text-gray-900 px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition">
+				Read Documentation
+			</a>
+		</div>
+	</section>
+
+	<section class="grid md:grid-cols-3 gap-8 py-12">
+		<div class="p-6 border rounded-xl bg-gray-50">
+			<h2 class="text-2xl font-bold mb-2">⚡ Zero-JS</h2>
+			<p class="text-gray-600">Astro's island architecture means you ship less JavaScript, leading to instant load times.</p>
+		</div>
+		<div class="p-6 border rounded-xl bg-gray-50">
+			<h2 class="text-2xl font-bold mb-2">🤖 AI SEO Ready</h2>
+			<p class="text-gray-600">Built-in components for JSON-LD and semantic HTML to maximize LLM and GEO discoverability.</p>
+		</div>
+		<div class="p-6 border rounded-xl bg-gray-50">
+			<h2 class="text-2xl font-bold mb-2">💳 Stripe Integrated</h2>
+			<p class="text-gray-600">Ready to accept payments securely with best-in-class performance patterns.</p>
+		</div>
+	</section>
+</Layout>

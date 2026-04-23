@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import SeoComponent from '../components/SeoComponent.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	image?: string;
+	structuredData?: any;
+}
+
+const { title, description, image, structuredData } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<SeoComponent
+			title={title}
+			description={description}
+			image={image}
+			structuredData={structuredData}
+		/>
+	</head>
+	<body class="bg-white text-gray-900 font-sans antialiased">
+		<header class="p-4 bg-gray-50 border-b">
+			<nav class="max-w-5xl mx-auto flex justify-between items-center">
+				<a href="/" class="text-xl font-bold">⚡ FastEcom</a>
+				<ul class="flex gap-4">
+					<li><a href="/products" class="hover:text-blue-600">Products</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main class="max-w-5xl mx-auto p-4 py-8">
+			<slot />
+		</main>
+
+		<footer class="p-4 bg-gray-50 border-t mt-12 text-center text-sm text-gray-500">
+			&copy; {new Date().getFullYear()} FastEcom. Built with Astro & Tailwind.
+		</footer>
+	</body>
+</html>
